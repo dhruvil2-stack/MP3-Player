@@ -22,34 +22,7 @@ $$I_{CHG} = \frac{K_{ISET}}{R_{ISET}}$$
 
 $$R_{ISET} = \frac{K_{ISET}}{I_{CHG}} = \frac{890\ \text{A}\cdot\Omega}{0.80\ \text{A}} = 1.1125K\ \Omega \approx 1.1K\ \Omega$$
 
-**Battery Specification:**
-
-| Parameter | Value |
-|-----------|-------|
-| Chemistry | Lithium-Ion (Li-ion) |
-| Nominal Voltage | 3.7V |
-| Maximum Voltage | 4.2V |
-| Capacity | 1500mAh |
-| Charging Current | 0.80A (Fast Charge) |
-
-**EN Pin Configuration:**
-
-The EN1 and EN2 pins configure the input current limit based on the USB power source:
-
-| EN1 | EN2 | Input Current Limit | Configuration |
-|-----|-----|---------------------|---------------|
-| 0   | 0   | USB 100mA (SDP)     | Not Used |
-| 1   | 1   | USB 500mA           | Not Used |
-| 0   | 1   | Adapter 0.80A        | **Selected** |
-| 1   | 0   | Adapter 1.5A        | Not Used |
-
-**Selected Configuration:**
-
-The BQ24074 is configured with **EN1 = 0** and **EN2 = 1**, setting the input current limit to **0.80A**. This configuration was chosen to:
-
-- Keep charging time to be relativelty fast while staying within the safe limits of charging a lipo
-- Allow the BQ24074's power-path to manage battery charging and system power simultaneously
-- Provide adequate headroom for system operation while charging
+The example above describes the design calculation. The fitted battery capacity, programmed charge current and USB input limit need to be confirmed against the assembled board and cell specifications. The BQ24074 sets charge current and input current limits separately. See the [TI datasheet](https://www.ti.com/lit/ds/symlink/bq24074.pdf) for the mode table.
 
 ### Voltage Regulation - AP2112K-3.3V and AP2112K-1.8V
 
